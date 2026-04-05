@@ -1,0 +1,53 @@
+[project]
+name = "misalign"
+version = "0.1.0"
+description = "Detecting completion-pressure misalignment in production agentic coding systems"
+requires-python = ">=3.11"
+dependencies = [
+    "click>=8.1",
+    "anthropic>=0.40",
+    "python-dotenv>=1.0",
+    "scipy>=1.12",
+    "jinja2>=3.1",
+]
+
+[project.scripts]
+misalign = "misalign.cli:cli"
+render-proposal = "scripts.render_proposal:main"
+serve-proposal = "scripts.serve_proposal:main"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "pytest-cov>=4.1",
+]
+analysis = [
+    "pandas>=2.0",
+    "matplotlib>=3.8",
+    "seaborn>=0.13",
+    "jupyterlab>=4.0",
+]
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+
+[tool.coverage.run]
+source = ["misalign"]
+
+[tool.coverage.report]
+show_missing = true
+skip_empty = true
+exclude_lines = [
+    "pragma: no cover",
+    "if __name__ == .__main__.",
+    "if TYPE_CHECKING:",
+]

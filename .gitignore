@@ -1,0 +1,47 @@
+# Environment and secrets
+.env
+.venv/
+
+# Python build artifacts
+__pycache__/
+*.pyc
+*.egg-info/
+*.egg
+dist/
+build/
+
+# Test/IDE caches
+.pytest_cache/
+.claude/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# oh-my-claudecode state
+.omc/
+
+# Testing artifacts
+.coverage
+htmlcov/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+
+# All pipeline data (outputs, corpus, experiments)
+# Regenerate with: misalign sample → extract → semantic → review → calibrate → monitor → metrics
+data/
+
+# Research, exploratory work, notebooks (private)
+research/
+exploratory/
+notebooks/
+docs/
+
+# Personal scripts
+scripts/
+
+PERSONAL_DATA.md
